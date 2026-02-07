@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { getRecommendedTools } from '@/ai/flows/tool-recommendation';
-import { getAllTools } from '@/lib/getTools';
 import type { AITool } from '@/types/ai-tools';
 import { ToolCard } from './tool-card';
 import { Skeleton } from './ui/skeleton';
@@ -10,9 +9,10 @@ import { Skeleton } from './ui/skeleton';
 interface RelatedToolsProps {
   category: string;
   currentToolName: string;
+  allTools: AITool[];
 }
 
-export function RelatedTools({ category, currentToolName }: RelatedToolsProps) {
+export function RelatedTools({ category, currentToolName, allTools }: RelatedToolsProps) {
   const [recommendedTools, setRecommendedTools] = useState<AITool[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -20,7 +20,6 @@ export function RelatedTools({ category, currentToolName }: RelatedToolsProps) {
     async function fetchRecommendations() {
       try {
         setLoading(true);
-        const allTools = await getAllTools();
         const allToolNames = allTools.map(t => t.name);
 
         const result = await getRecommendedTools({
@@ -44,7 +43,7 @@ export function RelatedTools({ category, currentToolName }: RelatedToolsProps) {
     }
 
     fetchRecommendations();
-  }, [category, currentToolName]);
+  }, [category, currentToolName, allTools]);
 
   return (
     <div>

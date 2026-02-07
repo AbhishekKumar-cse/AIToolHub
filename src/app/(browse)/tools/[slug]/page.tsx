@@ -50,6 +50,7 @@ export async function generateStaticParams() {
 
 export default async function ToolDetailPage({ params }: Props) {
   const tool = await getToolBySlug(params.slug);
+  const allTools = await getAllTools();
 
   if (!tool) {
     notFound();
@@ -106,7 +107,7 @@ export default async function ToolDetailPage({ params }: Props) {
       </div>
 
       <div className="mt-16 pt-12 border-t">
-        <RelatedTools category={tool.category} currentToolName={tool.name} />
+        <RelatedTools category={tool.category} currentToolName={tool.name} allTools={allTools} />
       </div>
     </div>
   );
