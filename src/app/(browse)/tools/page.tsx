@@ -7,10 +7,10 @@ export const metadata: Metadata = {
   description: 'Browse, search, and filter through our comprehensive catalog of AI tools.',
 };
 
-export default async function ToolsPage() {
-  const allTools = await getAllTools();
-  const categories = await getCategories();
-  const pricingTypes = await getPricingTypes();
+export default function ToolsPage() {
+  const allTools = getAllTools();
+  const categories = getCategories();
+  const pricingTypes = getPricingTypes();
 
   return (
     <ToolBrowser 

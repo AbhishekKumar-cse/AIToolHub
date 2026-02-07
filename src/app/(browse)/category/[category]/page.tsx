@@ -1,4 +1,4 @@
-import { getCategories, getToolsByCategory, getPricingTypes, getAllTools } from '@/lib/getTools';
+import { getCategories, getPricingTypes, getAllTools } from '@/lib/getTools';
 import { ToolBrowser } from '@/components/tool-browser';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -7,9 +7,9 @@ type Props = {
   params: { category: string };
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export function generateMetadata({ params }: Props): Metadata {
   const category = decodeURIComponent(params.category);
-  const categories = await getCategories();
+  const categories = getCategories();
   
   if (!categories.find(c => c.toLowerCase() === category.toLowerCase())) {
     return {};
@@ -21,17 +21,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export async function generateStaticParams() {
-  const categories = await getCategories();
+export function generateStaticParams() {
+  const categories = getCategories();
   return categories.map((category) => ({
     category: category.toLowerCase(),
   }));
 }
 
-export default async function CategoryPage({ params }: Props) {
-  const allTools = await getAllTools();
-  const categories = await getCategories();
-  const pricingTypes = await getPricingTypes();
+export default function CategoryPage({ params }: Props) {
+  const allTools = getAllTools();
+  const categories = getCategories();
+  const pricingTypes = getPricingTypes();
 
   const currentCategory = decodeURIComponent(params.category);
   const categoryExists = categories.find(c => c.toLowerCase() === currentCategory.toLowerCase());

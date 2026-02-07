@@ -1,10 +1,10 @@
 import { getAllTools } from '@/lib/getTools';
 import { MetadataRoute } from 'next';
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://your-domain.com'; // TODO: Replace with your domain
 
-  const tools = await getAllTools();
+  const tools = getAllTools();
   const toolUrls = tools.map(tool => ({
     url: `${baseUrl}/tools/${tool.slug}`,
     lastModified: new Date(),

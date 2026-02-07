@@ -17,7 +17,7 @@ type Props = {
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const tool = await getToolBySlug(params.slug);
+  const tool = getToolBySlug(params.slug);
 
   if (!tool) {
     return {
@@ -43,16 +43,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export async function generateStaticParams() {
-  const tools = await getAllTools();
+export function generateStaticParams() {
+  const tools = getAllTools();
   return tools.map((tool) => ({
     slug: tool.slug,
   }));
 }
 
 export default async function ToolDetailPage({ params }: Props) {
-  const tool = await getToolBySlug(params.slug);
-  const allTools = await getAllTools();
+  const tool = getToolBySlug(params.slug);
+  const allTools = getAllTools();
 
   if (!tool) {
     notFound();

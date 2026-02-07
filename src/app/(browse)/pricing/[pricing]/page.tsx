@@ -8,9 +8,9 @@ type Props = {
   params: { pricing: string };
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export function generateMetadata({ params }: Props): Metadata {
   const pricing = decodeURIComponent(params.pricing);
-  const pricingTypes = await getPricingTypes();
+  const pricingTypes = getPricingTypes();
 
   const formattedPricing = pricing.charAt(0).toUpperCase() + pricing.slice(1);
   if (!pricingTypes.includes(formattedPricing as Pricing)) {
@@ -24,17 +24,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 
-export async function generateStaticParams() {
-  const pricingTypes = await getPricingTypes();
+export function generateStaticParams() {
+  const pricingTypes = getPricingTypes();
   return pricingTypes.map((pricing) => ({
     pricing: pricing.toLowerCase(),
   }));
 }
 
-export default async function PricingPage({ params }: Props) {
-  const allTools = await getAllTools();
-  const categories = await getCategories();
-  const pricingTypes = await getPricingTypes();
+export default function PricingPage({ params }: Props) {
+  const allTools = getAllTools();
+  const categories = getCategories();
+  const pricingTypes = getPricingTypes();
   
   const currentPricing = decodeURIComponent(params.pricing);
   const pricingExists = pricingTypes.find(p => p.toLowerCase() === currentPricing.toLowerCase());

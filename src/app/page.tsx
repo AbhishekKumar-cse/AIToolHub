@@ -6,11 +6,11 @@ import { Button } from '@/components/ui/button';
 import { ToolCard } from '@/components/tool-card';
 import { Badge } from '@/components/ui/badge';
 
-export default async function Home() {
-  const allTools = await getAllTools();
-  const featuredTools = await getFeaturedTools();
-  const categories = await getCategories();
-  const pricingTypes = await getPricingTypes();
+export default function Home() {
+  const allTools = getAllTools();
+  const featuredTools = getFeaturedTools();
+  const categories = getCategories();
+  const pricingTypes = getPricingTypes();
 
   const stats = [
     { name: 'Total Tools', value: allTools.length },
