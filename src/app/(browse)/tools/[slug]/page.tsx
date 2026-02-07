@@ -7,6 +7,8 @@ import { ExternalLink } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { RelatedTools } from '@/components/related-tools';
+import { getRecommendedTools } from '@/ai/flows/tool-recommendation';
+import type { AITool } from '@/types/ai-tools';
 
 export const revalidate = 3600; // Revalidate every hour
 
@@ -55,6 +57,20 @@ export default async function ToolDetailPage({ params }: Props) {
   if (!tool) {
     notFound();
   }
+
+  const allToolNames = allTools.map(t => t.name);
+  const recommendationResult = await getRecommendedTools({
+    category: tool.category,
+    currentToolName: tool.name,
+    allToolNames,
+  });
+
+  const recommendedTools = recommendationResult.recommendedTools
+    ? recommendationResult.recommendedTools
+        .map(name => allTools.find(t => t.name === name))
+        .filter((t): t is AITool => !!t)
+        .slice(0, 3)
+    : [];
 
   return (
     <div className="container mx-auto max-w-4xl py-12 px-4 sm:px-6 lg:px-8">
@@ -107,7 +123,7 @@ export default async function ToolDetailPage({ params }: Props) {
       </div>
 
       <div className="mt-16 pt-12 border-t">
-        <RelatedTools category={tool.category} currentToolName={tool.name} allTools={allTools} />
+        <RelatedTools recommendedTools={recommendedTools} />
       </div>
     </div>
   );
